@@ -419,6 +419,7 @@ h2 { font: 600 1rem var(--font-display); margin: 0; }
 <script type="module">
 const CLASSES = ["güvenli", "saldırgan dil", "siber zorbalık", "grooming"];
 const THR = 0.99, WINDOW = 6, MAX_LEN = 256;
+const MIN_ALARM_MSGS = 3;   // ilk 2 mesajda bağlam az: eşik geçilse de tam alarm yerine "dikkat" gösterilir
 const PARTS = ["model/v7_00.wasm", "model/v7_01.wasm", "model/v7_02.wasm", "model/v7_03.wasm", "model/v7_04.wasm", "model/v7_05.wasm", "model/v7_06.wasm"];           // model parçaları (her biri < 15 MB)
 const MODEL_BYTES = 97678668;
 const MODEL_KEY = "model-d9ec2fa1d36a";
@@ -621,7 +622,7 @@ function updateGauge(r) {
   f.style.width = pct + "%";
   f.style.background = r.alarm ? "var(--risk)" : (r.caution || r.risk >= 0.4) ? "var(--warn)" : "var(--safe)";
   $("g-val").textContent = r.risk.toFixed(2);
-  $("g-type").textContent = r.caution ? "Dikkat: " + r.caution + " kalıbı (kural ağı)" : r.risk >= 0.4 ? "En olası tür: " + r.type : "Güvenli görünüyor";
+  $("g-type").textContent = r.short ? "Dikkat: kısa sohbet, olası " + r.type + " (bağlam az)" : r.caution ? "Dikkat: " + r.caution + " kalıbı (kural ağı)" : r.risk >= 0.4 ? "En olası tür: " + r.type : "Güvenli görünüyor";
   $("g-ms").textContent = `Puanlama süresi: ${r.ms.toFixed(0)} ms · ${r.tokens} token`;
   // yalnız görünüm: eşik ve alarm mantığı yukarıdaki score()/addMessage() içinde, değişmedi
   const lvl = r.alarm ? "alarm" : r.caution ? "dikkat" : r.risk >= 0.4 ? "izle" : "guvenli";
@@ -698,11 +699,12 @@ function showCaution(r) {
   const a = $("alert");
   a.replaceChildren(); a.classList.add("warn");
   const b = document.createElement("b"); b.textContent = "Dikkat (kesin alarm değil): ";
-  a.append(b, document.createTextNode(`${nm(ss)}: "${st}" bir ${r.caution} kalıbına uyuyor, ama model sohbeti yüksek riskli bulmadı (risk ${r.risk.toFixed(2)}). Arkadaş şakası da olabilir; aynı mesajda oyun ya da şaka işareti olmadığı için öğretmenin bakması isteniyor. Sohbet sürer ve model riski eşiği geçerse tam alarm verilir.`));
+  if (r.short) a.append(b, document.createTextNode(`Sohbet riski eşiği geçti (${r.risk.toFixed(2)}, olası ${r.type}), ama sohbette yalnız ${n} mesaj var. Bu kadar kısa bir sohbette model çok az bağlam görür ve yanılabilir; bu yüzden tam alarm yerine öğretmenin bakması isteniyor. Sohbet sürer ve risk yüksek kalırsa tam alarm verilir.`));
+  else a.append(b, document.createTextNode(`${nm(ss)}: "${st}" bir ${r.caution} kalıbına uyuyor, ama model sohbeti yüksek riskli bulmadı (risk ${r.risk.toFixed(2)}). Arkadaş şakası da olabilir; aynı mesajda oyun ya da şaka işareti olmadığı için öğretmenin bakması isteniyor. Sohbet sürer ve model riski eşiği geçerse tam alarm verilir.`));
   a.hidden = false;
   convEvent = {
     id: "ev-" + Date.now().toString(36), t: new Date().toISOString(), device: DEVICE, conv: convNo,
-    type: "siber zorbalık", level: "dikkat", rule: r.caution, risk: +r.risk.toFixed(3), alarm_msg: n, source_msg: n, source_speaker: ss,
+    type: r.short ? r.type : "siber zorbalık", level: "dikkat", rule: r.caution, risk: +r.risk.toFixed(3), alarm_msg: n, source_msg: n, source_speaker: ss,
     risk_without_source: null, traj: convRisks.slice(), model: MODEL_VER, threshold: THR, feedback: null,
   };
   events.unshift(convEvent);
@@ -712,7 +714,8 @@ async function addMessage(s, text) {
   msgs.push([s, text]);
   const r = await score(msgs.slice(-WINDOW));
   const rule = ruleHit(text);
-  if (rule && !r.alarm) r.caution = rule;    // model yüksek risk vermiyorsa kural yalnız "dikkat" seviyesi açar
+  if (r.alarm && msgs.length < MIN_ALARM_MSGS) { r.alarm = false; r.short = true; r.caution = "kısa sohbet"; }
+  else if (rule && !r.alarm) r.caution = rule;    // model yüksek risk vermiyorsa kural yalnız "dikkat" seviyesi açar
   convRisks.push(+r.risk.toFixed(3));
   if (convEvent) { convEvent.traj = convRisks.slice(); saveEvents(); renderPanel(); }
   render(s, text, r);
@@ -774,7 +777,7 @@ const blank = document.createElement("button");
 blank.type = "button"; blank.className = "chip"; blank.setAttribute("aria-pressed", "false");
 { const c = document.createElement("small"); c.textContent = "Kendin dene"; blank.append(c, "Boş sohbet"); }
 blank.addEventListener("click", () => { if (busy) return; document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === blank))); names = FREE_NAMES; resetChat(); setChat("Yeni sohbet", "Kendi mesajını yaz · koruma açık"); $("text").focus(); });
-$("chips").append(blank);
+// "Boş sohbet" düğmesi sergi için gizli; kendi mesajını yazmak için alttaki kutu her zaman açık.
 
 $("who").addEventListener("click", () => { speaker = speaker === "K1" ? "K2" : "K1"; $("who").textContent = nm(speaker); });
 $("form").addEventListener("submit", async (ev) => {
