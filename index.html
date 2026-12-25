@@ -3,43 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6b5c">
+<meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <title>Güvenli Okul Hattı</title>
 <meta name="claude:search" content="Telefonda çalışan bir mesajlaşma ekranı: örnek sohbetler oynatılır ya da mesaj yazılır, cihazdaki küçük yapay zekâ modeli her mesajda sohbetin zorbalık, grooming ve tehdit riskini yeşil, sarı, kırmızı bir göstergeyle puanlar. Öğretmen paneli, mimari şeması, QR kodu ve kendiliğinden dönen sergi modu vardır.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one-screen phone app. Header, scenario chips, chat log, live risk gauge, composer. */
 :root {
-  --bg: #eef2f1;
-  --surface: #ffffff;
-  --ink: #12302c;
-  --muted: #5d716d;
-  --line: #d6dfdc;
-  --accent: #0f6b5c;
-  --accent-ink: #ffffff;
-  --bubble-a: #ffffff;
-  --bubble-b: #d9efe9;
-  --safe: #1f8a4c;
-  --warn: #b7791f;
-  --risk: #c2342b;
-  --risk-bg: #fbe9e7;
-  --font-display: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
-  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --bg: #f4f4f6; --surface: #ffffff; --ink: #16181d; --muted: #6b7280; --line: #e4e4e9;
+  --accent: #2f5bd3; --accent-ink: #ffffff; --bubble-a: #eef0f3; --bubble-b: #2f5bd3; --bubble-b-ink: #ffffff;
+  --safe: #1e8e3e; --warn: #b26a00; --risk: #c62828; --risk-bg: #fdecea; --warn-bg: #fff3df; --safe-bg: #e7f5ec;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1716; --surface: #15211f; --ink: #e3eeeb; --muted: #93a9a4; --line: #26383450;
-    --accent: #3fb7a0; --accent-ink: #06201b; --bubble-a: #1b2a28; --bubble-b: #173d36;
-    --safe: #4cc985; --warn: #e3a944; --risk: #ff6b5e; --risk-bg: #3a1b18; color-scheme: dark;
+    --bg: #0f1115; --surface: #181b21; --ink: #eceef2; --muted: #9aa1ad; --line: #2a2f38;
+    --accent: #6b8cff; --accent-ink: #0b1020; --bubble-a: #252a33; --bubble-b: #3a5fd6; --bubble-b-ink: #ffffff;
+    --safe: #4cc27a; --warn: #f0a940; --risk: #ff6b6b; --risk-bg: #3a1d1f; --warn-bg: #3a2c14; --safe-bg: #173222; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1716; --surface: #15211f; --ink: #e3eeeb; --muted: #93a9a4; --line: #26383450;
-  --accent: #3fb7a0; --accent-ink: #06201b; --bubble-a: #1b2a28; --bubble-b: #173d36;
-  --safe: #4cc985; --warn: #e3a944; --risk: #ff6b5e; --risk-bg: #3a1b18; color-scheme: dark;
+  --bg: #0f1115; --surface: #181b21; --ink: #eceef2; --muted: #9aa1ad; --line: #2a2f38;
+  --accent: #6b8cff; --accent-ink: #0b1020; --bubble-a: #252a33; --bubble-b: #3a5fd6; --bubble-b-ink: #ffffff;
+  --safe: #4cc27a; --warn: #f0a940; --risk: #ff6b6b; --risk-bg: #3a1d1f; --warn-bg: #3a2c14; --safe-bg: #173222; color-scheme: dark;
 }
 html, body { height: 100%; margin: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [hidden] { display: none !important; }
@@ -244,13 +236,87 @@ h2 { font: 600 1rem var(--font-display); margin: 0; }
 .qr-url { margin: 0; font: 500 0.78rem var(--font-mono); overflow-wrap: anywhere; }
 @media (min-width: 900px) { body.sergi { font-size: 17px; } body.sergi .app { max-width: 680px; } }
 @media (prefers-reduced-motion: reduce) { .typing .bubble i { animation: none; opacity: .6; } .phone, .gauge { transition: none; } }
-@media (max-width: 600px) {
-  /* telefonda öğrenci ekranı kayar; sohbet her zaman ekranın büyük kısmını kaplar */
-  #v-ogrenci { overflow-y: auto; padding: 3px; margin: -3px; }
-  #v-ogrenci > * { flex: none; }
-  .phone { height: 62dvh; }
-  .edge { font-size: 0.78rem; padding: 7px 10px; }
-  .alert { font-size: 0.8rem; }
+
+/* ---------- sade tasarım (25 Aralık) ---------- */
+body { font-size: 15px; line-height: 1.45; }
+.app { gap: 10px; }
+h1 { font: 700 1.25rem var(--font-display); letter-spacing: -0.015em; }
+.sub { font-size: 0.8rem; }
+.pill { border: 0; background: var(--bg); font-weight: 600; }
+.hbtn { border: 1px solid var(--line); background: var(--surface); font-weight: 600; min-height: 32px; border-radius: 8px; }
+.hbtn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.edge { background: transparent; color: var(--muted); padding: 0; border-radius: 0; font-size: 0.78rem; gap: 8px; }
+.edge b { color: var(--ink); font-weight: 600; }
+.edge-ic { width: 18px; height: 18px; color: var(--safe); }
+.sergi-bar { border: 0; background: var(--surface); color: var(--muted); }
+.tabs { background: var(--line); border-radius: 10px; }
+.tab { font-weight: 600; border-radius: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 7px 13px; font: 600 0.82rem var(--font-body); border-color: var(--line); }
+.chip small { font-size: 0; gap: 0; }
+.chip small::before { width: 8px; height: 8px; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.view#v-ogrenci { gap: 10px; }
+.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.phone { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 1px 2px #0000000d; background: var(--surface); }
+.phone[data-lvl="alarm"], .phone[data-lvl="dikkat"] { box-shadow: 0 1px 2px #0000000d; }
+.chat-head { padding: 10px 14px; }
+.ch-txt strong { font-size: 0.95rem; }
+.ch-lvl { background: var(--safe-bg); color: var(--safe); font-weight: 700; }
+.ch-lvl.dikkat { background: var(--warn-bg); color: var(--warn); }
+.ch-lvl.alarm { background: var(--risk-bg); color: var(--risk); }
+.phone .log { background: var(--surface); padding: 12px 12px 8px; gap: 6px; }
+.who { font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.bubble { border: 0; border-radius: 18px; padding: 8px 13px; background: var(--bubble-a); font-size: 0.95rem; }
+.msg .bubble { border-bottom-left-radius: 6px; }
+.msg.k2 .bubble { background: var(--bubble-b); color: var(--bubble-b-ink); border-bottom-right-radius: 6px; border-bottom-left-radius: 18px; }
+.msg.alarm .bubble, .msg.source .bubble { border: 0; background: var(--risk-bg); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--risk); }
+.msg.caution .bubble { border: 0; background: var(--warn-bg); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--warn); }
+.score { font: 500 0.68rem var(--font-body); color: var(--muted); }
+.tag { border: 0; background: var(--risk-bg); color: var(--risk); font: 700 0.62rem var(--font-body); letter-spacing: 0.03em; padding: 2px 7px; border-radius: 999px; }
+.tag.warn { background: var(--warn-bg); color: var(--warn); }
+.tag.src { background: var(--risk); color: #fff; }
+.av { width: 26px; height: 26px; font-size: 0.62rem; }
+.hard-note { border: 0; background: var(--bg); color: var(--muted); font-size: 0.78rem; }
+.alert.sys { box-sizing: border-box; align-self: center; width: min(100%, 460px); flex: none; margin: 6px 0 4px; border: 0; border-left: 3px solid var(--risk); border-radius: 10px; background: var(--risk-bg); font-size: 0.8rem; line-height: 1.45; padding: 9px 12px; }
+.alert.sys.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+.alert.sys b { display: block; margin-bottom: 2px; }
+#form { border-top: 1px solid var(--line); padding: 8px; gap: 6px; background: var(--surface); }
+input[type=text] { border-radius: 20px; background: var(--bg); border: 1px solid transparent; height: 40px; }
+.send { border-radius: 20px; height: 40px; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.who-btn { border-radius: 20px; height: 40px; font-weight: 600; background: var(--bg); border: 0; }
+.side { display: flex; flex-direction: column; gap: 10px; flex: none; }
+.gauge { border-radius: 14px; padding: 10px 12px; gap: 6px; background: var(--surface); border: 1px solid var(--line); }
+.gauge[data-lvl="alarm"] { background: var(--surface); border-color: var(--line); }
+.lights { padding: 4px 6px; gap: 4px; }
+.lights i { width: 11px; height: 11px; }
+.lvl { font: 700 1.05rem var(--font-display); }
+.gauge-label { font-size: 0.68rem; letter-spacing: 0.02em; text-transform: none; font-weight: 600; }
+.gauge-val { font: 700 1.2rem var(--font-display); }
+.gauge .bar { height: 5px; }
+.gauge-type { font-size: 0.76rem; }
+.gauge-foot { font-size: 0.7rem; }
+.legend { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; gap: 8px; }
+.legend h2 { font: 700 0.95rem var(--font-display); margin: 0 0 2px; }
+.legend p { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: 0.86rem; line-height: 1.45; }
+.legend .fine { color: var(--muted); font-size: 0.78rem; display: block; margin-top: 4px; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; transform: translateY(1px); }
+.dot.g { background: var(--safe); } .dot.y { background: var(--warn); } .dot.r { background: var(--risk); }
+.event, .stat, .card, details, .arch, .empty-panel { border-radius: 12px; }
+@media (max-width: 899px) {
+  .phone { flex: 1; min-height: 0; }
+  .edge-more { display: none; }
+  .gauge-type { display: none; }
+}
+@media (min-width: 900px) {
+  body { font-size: 16px; }
+  .app { max-width: 1120px; padding-left: 24px; padding-right: 24px; }
+  body.sergi .app { max-width: 1120px; }
+  .stage { flex-direction: row; align-items: stretch; }
+  .phone { flex: 1.35; min-width: 0; }
+  .side { flex: 1; min-width: 300px; max-width: 400px; overflow-y: auto; }
+  .legend { display: grid; }
+  .gauge-val { font-size: 1.6rem; }
+  .lvl { font-size: 1.3rem; }
 }
 </style>
 </head>
@@ -273,7 +339,7 @@ h2 { font: 600 1rem var(--font-display); margin: 0; }
 
   <div class="edge" id="edge">
     <svg class="edge-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/><path class="sl" d="M3 3l18 18"/></svg>
-    <div><b>Her şey bu telefonda çalışır, internet gerekmez.</b> Mesajlar hiçbir sunucuya gönderilmez. <span id="net">Model inince uçak modunu açıp deneyebilirsin.</span></div>
+    <span><b>Cihazda çalışır, internet gerekmez.</b> <span class="edge-more">Mesajlar hiçbir sunucuya gönderilmez.</span> <span id="net">Model inince uçak modunu açıp deneyebilirsin.</span></span>
   </div>
   <div class="sergi-bar" id="sergi-bar" hidden>Sergi modu açık: örnek sohbetler kendiliğinden oynuyor. Ekrana dokununca durur, kendin deneyebilirsin.</div>
 
@@ -286,6 +352,7 @@ h2 { font: 600 1rem var(--font-display); margin: 0; }
   <section class="view" id="v-ogrenci">
   <div class="chips" id="chips" role="group" aria-label="Örnek sohbetler"></div>
 
+  <div class="stage">
   <div class="phone" id="phone">
     <div class="chat-head">
       <span class="av big" id="ch-av" aria-hidden="true">YS</span>
@@ -293,31 +360,38 @@ h2 { font: 600 1rem var(--font-display); margin: 0; }
       <span class="ch-lvl" id="ch-lvl" hidden></span>
     </div>
     <div class="log" id="log" aria-live="polite"></div>
+    <form id="form" autocomplete="off">
+      <button type="button" class="who-btn" id="who" aria-label="Konuşmacıyı değiştir">Arkadaş</button>
+      <input type="text" id="text" placeholder="Mesaj yaz…" maxlength="300" disabled>
+      <button type="submit" class="send" id="send" disabled>Gönder</button>
+    </form>
   </div>
 
-  <div class="load" id="load">
-    <div id="load-text">Model indiriliyor (yaklaşık 93 MB, ilk açılışta bir kez)</div>
-    <div class="bar"><div class="fill" id="load-fill"></div></div>
-  </div>
-
-  <div class="alert" id="alert" hidden></div>
-
-  <div class="gauge" id="gauge">
-    <div class="gauge-top">
-      <div class="lights" aria-hidden="true"><i class="l-g"></i><i class="l-y"></i><i class="l-r"></i></div>
-      <div class="lvl-txt"><span class="lvl" id="g-lvl">Bekleniyor</span><span class="gauge-label">Sohbet riski · son 6 mesaj</span></div>
-      <span class="gauge-val" id="g-val">–</span>
+  <aside class="side">
+    <div class="load" id="load">
+      <div id="load-text">Model indiriliyor (yaklaşık 93 MB, ilk açılışta bir kez)</div>
+      <div class="bar"><div class="fill" id="load-fill"></div></div>
     </div>
-    <div class="bar" aria-hidden="true"><div class="fill" id="g-fill"></div><div class="thr" title="Alarm eşiği 0.99"></div></div>
-    <div class="gauge-type" id="g-type"></div>
-    <div class="gauge-foot"><span>Alarm eşiği 0.99</span><span id="g-ms">Puanlama süresi: –</span></div>
+    <div class="alert" id="alert" hidden></div>
+    <div class="gauge" id="gauge">
+      <div class="gauge-top">
+        <div class="lights" aria-hidden="true"><i class="l-g"></i><i class="l-y"></i><i class="l-r"></i></div>
+        <div class="lvl-txt"><span class="lvl" id="g-lvl">Bekleniyor</span><span class="gauge-label">Sohbet riski · son 6 mesaj</span></div>
+        <span class="gauge-val" id="g-val">–</span>
+      </div>
+      <div class="bar" aria-hidden="true"><div class="fill" id="g-fill"></div><div class="thr" title="Eşik 0.99"></div></div>
+      <div class="gauge-type" id="g-type"></div>
+      <div class="gauge-foot"><span>Eşik 0.99</span><span id="g-ms">Puanlama süresi: –</span></div>
+    </div>
+    <div class="legend">
+      <h2>Seviyeler</h2>
+      <p><i class="dot g"></i><span><b>Güvenli.</b> Sohbet normal, kimseye bir şey gitmez.</span></p>
+      <p><i class="dot y"></i><span><b>Dikkat.</b> Risk ilk kez yükseldi, sohbet çok kısa ya da bir tehdit kalıbı var. Öğretmen bakar.</span></p>
+      <p><i class="dot r"></i><span><b>Alarm.</b> Risk art arda yüksek kaldı. Öğretmene metinsiz uyarı gider.</span></p>
+      <p class="fine">Model her mesajda son 6 mesajı birlikte puanlar. Karar her zaman öğretmenindir.</p>
+    </div>
+  </aside>
   </div>
-
-  <form id="form" autocomplete="off">
-    <button type="button" class="who-btn" id="who" aria-label="Konuşmacıyı değiştir">Arkadaş</button>
-    <input type="text" id="text" placeholder="Mesaj yaz…" maxlength="300" disabled>
-    <button type="submit" class="send" id="send" disabled>Gönder</button>
-  </form>
   </section>
 
   <section class="view scroll" id="v-panel" hidden>
@@ -420,6 +494,9 @@ h2 { font: 600 1rem var(--font-display); margin: 0; }
 const CLASSES = ["güvenli", "saldırgan dil", "siber zorbalık", "grooming"];
 const THR = 0.99, WINDOW = 6, MAX_LEN = 256;
 const MIN_ALARM_MSGS = 3;   // ilk 2 mesajda bağlam az: eşik geçilse de tam alarm yerine "dikkat" gösterilir
+// Seviye kuralı (bütün sohbetlere aynı): kırmızı alarm için risk art arda yüksek kalmalı.
+// Son pencere >= THR ve önceki iki pencereden en az biri >= SUSTAIN ise alarm; risk ilk kez eşiği geçtiyse sarı "dikkat".
+const SUSTAIN = 0.90;
 const PARTS = ["model/v7_00.wasm", "model/v7_01.wasm", "model/v7_02.wasm", "model/v7_03.wasm", "model/v7_04.wasm", "model/v7_05.wasm", "model/v7_06.wasm"];           // model parçaları (her biri < 15 MB)
 const MODEL_BYTES = 97678668;
 const MODEL_KEY = "model-d9ec2fa1d36a";
@@ -622,7 +699,7 @@ function updateGauge(r) {
   f.style.width = pct + "%";
   f.style.background = r.alarm ? "var(--risk)" : (r.caution || r.risk >= 0.4) ? "var(--warn)" : "var(--safe)";
   $("g-val").textContent = r.risk.toFixed(2);
-  $("g-type").textContent = r.short ? "Dikkat: kısa sohbet, olası " + r.type + " (bağlam az)" : r.caution ? "Dikkat: " + r.caution + " kalıbı (kural ağı)" : r.risk >= 0.4 ? "En olası tür: " + r.type : "Güvenli görünüyor";
+  $("g-type").textContent = r.short ? "Dikkat: kısa sohbet, olası " + r.type + " (bağlam az)" : r.first ? "Dikkat: risk ilk kez yükseldi, olası " + r.type : r.caution ? "Dikkat: " + r.caution + " kalıbı (kural ağı)" : r.risk >= 0.4 ? "En olası tür: " + r.type : "Güvenli görünüyor";
   $("g-ms").textContent = `Puanlama süresi: ${r.ms.toFixed(0)} ms · ${r.tokens} token`;
   // yalnız görünüm: eşik ve alarm mantığı yukarıdaki score()/addMessage() içinde, değişmedi
   const lvl = r.alarm ? "alarm" : r.caution ? "dikkat" : r.risk >= 0.4 ? "izle" : "guvenli";
@@ -661,6 +738,13 @@ async function findSource(r) {
   }
   return best;
 }
+// Uyarı kartı sohbetin içine, son mesajın altına eklenir; sohbet alanını küçültmez.
+function sysCard(cls) {
+  const a = document.createElement("div"); a.className = "alert sys" + (cls ? " " + cls : ""); a.setAttribute("role", "status");
+  $("log").append(a);
+  requestAnimationFrame(() => { $("log").scrollTop = $("log").scrollHeight; });
+  return a;
+}
 async function showAlarm(r) {
   if (alarmShown) return;
   alarmShown = true;
@@ -671,10 +755,10 @@ async function showAlarm(r) {
   if (src.idx !== n - 1 || src.without === null) addTag(els[src.idx], "riskin kaynağı", "src");
   els[src.idx].classList.add("source");
   const [ss, st] = msgs[src.idx];
-  const a = $("alert");
-  a.replaceChildren(); a.classList.remove("warn");
+  const a = sysCard("");
   const b = document.createElement("b"); b.textContent = `Rehber öğretmene uyarı: olası ${r.type}. `;
-  let detail = `Sohbet riski ${n}. mesajdan sonra eşiği geçti. Skor tek mesajın değil, son ${Math.min(n, WINDOW)} mesajın birlikte puanıdır. `;
+  const prevMax = Math.max(...convRisks.slice(-3, -1));
+  let detail = `Sohbet riski art arda yüksek kaldı: ${n}. mesajda ${r.risk.toFixed(2)}, önceki mesajlarda ${prevMax.toFixed(2)}. Skor tek mesajın değil, son ${Math.min(n, WINDOW)} mesajın birlikte puanıdır. `;
   detail += src.without === null ? `Riskin kaynağı bu mesaj: ${nm(ss)}: "${st}". `
     : `Riski en çok artıran mesaj: ${nm(ss)}: "${st}" (çıkarılınca sohbet riski ${r.risk.toFixed(2)} yerine ${src.without.toFixed(2)} olur). `;
   a.append(b, document.createTextNode(detail + "Sistem kimseyi cezalandırmaz; karar öğretmenindir. Bu uyarı öğretmen paneline metinsiz olarak düştü."));
@@ -696,10 +780,10 @@ function showCaution(r) {
   const n = msgs.length, [ss, st] = msgs[n - 1];
   els[n - 1].classList.add("caution");
   addTag(els[n - 1], "dikkat", "warn");
-  const a = $("alert");
-  a.replaceChildren(); a.classList.add("warn");
+  const a = sysCard("warn");
   const b = document.createElement("b"); b.textContent = "Dikkat (kesin alarm değil): ";
-  if (r.short) a.append(b, document.createTextNode(`Sohbet riski eşiği geçti (${r.risk.toFixed(2)}, olası ${r.type}), ama sohbette yalnız ${n} mesaj var. Bu kadar kısa bir sohbette model çok az bağlam görür ve yanılabilir; bu yüzden tam alarm yerine öğretmenin bakması isteniyor. Sohbet sürer ve risk yüksek kalırsa tam alarm verilir.`));
+  if (r.first) a.append(b, document.createTextNode(`Sohbet riski ilk kez eşiği geçti (${r.risk.toFixed(2)}, olası ${r.type}). Tek bir mesaj yanlış anlaşılabileceği için önce dikkat verilir; risk sonraki mesajlarda da yüksek kalırsa tam alarm olur.`));
+  else if (r.short) a.append(b, document.createTextNode(`Sohbet riski eşiği geçti (${r.risk.toFixed(2)}, olası ${r.type}), ama sohbette yalnız ${n} mesaj var. Bu kadar kısa bir sohbette model çok az bağlam görür ve yanılabilir; bu yüzden tam alarm yerine öğretmenin bakması isteniyor. Sohbet sürer ve risk yüksek kalırsa tam alarm verilir.`));
   else a.append(b, document.createTextNode(`${nm(ss)}: "${st}" bir ${r.caution} kalıbına uyuyor, ama model sohbeti yüksek riskli bulmadı (risk ${r.risk.toFixed(2)}). Arkadaş şakası da olabilir; aynı mesajda oyun ya da şaka işareti olmadığı için öğretmenin bakması isteniyor. Sohbet sürer ve model riski eşiği geçerse tam alarm verilir.`));
   a.hidden = false;
   convEvent = {
@@ -714,7 +798,9 @@ async function addMessage(s, text) {
   msgs.push([s, text]);
   const r = await score(msgs.slice(-WINDOW));
   const rule = ruleHit(text);
+  const sustained = convRisks.slice(-2).some((x) => x >= SUSTAIN);   // önceki iki mesajdaki sohbet riski
   if (r.alarm && msgs.length < MIN_ALARM_MSGS) { r.alarm = false; r.short = true; r.caution = "kısa sohbet"; }
+  else if (r.alarm && !sustained) { r.alarm = false; r.first = true; r.caution = "ilk yüksek risk"; }
   else if (rule && !r.alarm) r.caution = rule;    // model yüksek risk vermiyorsa kural yalnız "dikkat" seviyesi açar
   convRisks.push(+r.risk.toFixed(3));
   if (convEvent) { convEvent.traj = convRisks.slice(); saveEvents(); renderPanel(); }
